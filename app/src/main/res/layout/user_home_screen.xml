@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/white">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Connection Status -->
+        <TextView
+            android:id="@+id/network"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🟢 Connected to Internet"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="16dp"
+            android:gravity="center" />
+
+        <!-- Network Type -->
+        <TextView
+            android:id="@+id/networktype"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Network Type: WiFi"
+            android:textSize="14sp"
+            android:layout_marginBottom="16dp"
+            android:gravity="center" />
+
+        <!-- WiFi Router Info -->
+        <TextView
+            android:id="@+id/layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📶 WiFi Router Info:\n  SSID: ---\n  Gateway: ---\n  Subnet: ---"
+            android:textSize="13sp"
+            android:layout_marginBottom="20dp"
+            android:background="@android:color/darker_gray"
+            android:padding="12dp"
+            android:textColor="@android:color/white" />
+
+        <!-- Your Device Section Header -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Your Device Information"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="12dp"
+            android:gravity="center" />
+
+        <!-- Device Info -->
+        <TextView
+            android:id="@+id/devicesContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📱 Your Device:\n  User ID: ---\n  Username: ---\n  IP Address: ---\n  MAC Address: ---"
+            android:textSize="13sp"
+            android:background="@android:color/darker_gray"
+            android:padding="12dp"
+            android:textColor="@android:color/white" />
+
+    </LinearLayout>
+
+</ScrollView>

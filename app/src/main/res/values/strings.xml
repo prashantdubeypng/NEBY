@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Neby</string>
+    <string name="moto">Connect with Friends without Account creation and talk in local</string>
+    <string name="profile_preview">Profile preview</string>
+    <string name="friends_contact">Find Friend\'s around</string>
+    <string name="ai_chat_subtitle">India\'s first local chat App</string>
+    <string name="next">Next</string>
+    <string name="continue_label">Continue</string>
+    <string name="setup_username">Set your username</string>
+    <string name="username">Username</string>
+    <string name="submit">Submit</string>
+    <string name="username_required">Please enter a username</string>
+    <string name="username_saved">Username saved successfully</string>
+    <string name="username_already_set">Username is already set and cannot be changed.</string>
+    <string name="username_note">Note: Username cannot be changed once setup. This name will be shown to users connected to the same LAN network.</string>
+    <string name="main_status_not_set">Tap Next to set your LAN display username.</string>
+    <string name="main_status_set">Your LAN display name: %1$s</string>
+</resources>
