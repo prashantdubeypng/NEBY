@@ -65,6 +65,30 @@
             android:padding="12dp"
             android:textColor="@android:color/white" />
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/buttonOpenChats"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/open_chats"
+            android:layout_marginTop="14dp"
+            android:layout_marginBottom="18dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Discovered Peers"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginTop="18dp"
+            android:layout_marginBottom="12dp"
+            android:gravity="center" />
+
+        <LinearLayout
+            android:id="@+id/peersContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
     </LinearLayout>
 
 </ScrollView>

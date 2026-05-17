@@ -2,25 +2,19 @@ package com.example.neby.services;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
-import android.net.wifi.WifiInfo;
-import android.net.wifi.WifiManager;
 import android.util.Log;
 
-import java.net.Inet4Address;
 import java.net.InetAddress;
 import java.net.NetworkInterface;
-import java.net.SocketException;
 import java.util.Collections;
 import java.util.Enumeration;
+import java.util.List;
 
 public class DeviceInfo {
 
     private static final String TAG = "DeviceInfo";
-    private final WifiManager wifiManager;
 
     public DeviceInfo(Context context) {
-        this.wifiManager =
-                (WifiManager) context.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
     }
 
     public static class DeviceDetails {
@@ -40,18 +34,6 @@ public class DeviceInfo {
     @SuppressLint("MissingPermission")
     public String getMacAddress() {
         try {
-            if (wifiManager != null) {
-                WifiInfo wifiInfo = wifiManager.getConnectionInfo();
-                if (wifiInfo != null) {
-                    String mac = wifiInfo.getMacAddress();
-                    if (mac != null && !mac.equalsIgnoreCase("02:00:00:00:00:00")) {
-                        Log.d(TAG, "MAC from WifiInfo: " + mac);
-                        return mac.toUpperCase();
-                    }
-                    Log.d(TAG, "MAC from WifiInfo is randomized or null, trying interface lookup");
-                }
-            }
-
             Enumeration<NetworkInterface> interfaces = NetworkInterface.getNetworkInterfaces();
             if (interfaces == null) {
                 Log.w(TAG, "NetworkInterface.getNetworkInterfaces() returned null");
@@ -72,8 +54,8 @@ public class DeviceInfo {
                         Log.d(TAG, "MAC from interface: " + mac);
                         return mac;
                     }
-                } catch (Exception ignored) {
-                    Log.d(TAG, "Exception reading MAC from interface: " + ignored.getMessage());
+                } catch (Exception e) {
+                    Log.d(TAG, "Exception reading MAC from interface: " + e.getMessage());
                 }
             }
         } catch (Exception e) {
@@ -87,44 +69,37 @@ public class DeviceInfo {
      * Get the device's local IP address on the network.
      * Tries multiple strategies to find a valid IPv4 address.
      */
-    public String getIpAddress() {
+    public String getIPAddress(boolean useIPv4) {
         try {
-            Enumeration<NetworkInterface> interfaces = NetworkInterface.getNetworkInterfaces();
-            if (interfaces == null) {
+            Enumeration<NetworkInterface> networkInterfaces = NetworkInterface.getNetworkInterfaces();
+            if (networkInterfaces == null) {
                 Log.w(TAG, "NetworkInterface.getNetworkInterfaces() returned null");
                 return "Unknown";
             }
 
-            Log.d(TAG, "Starting IP address search...");
-            for (NetworkInterface iface : Collections.list(interfaces)) {
-                try {
-                    if (!iface.isUp() || iface.isLoopback()) continue;
+            List<NetworkInterface> interfaces = Collections.list(networkInterfaces);
+            for (NetworkInterface intf : interfaces) {
+                List<InetAddress> addrs = Collections.list(intf.getInetAddresses());
+                for (InetAddress addr : addrs) {
+                    if (!addr.isLoopbackAddress()) {
+                        String sAddr = addr.getHostAddress();
+                        //boolean isIPv4 = InetAddressUtils.isIPv4Address(sAddr);
+                        boolean isIPv4 = sAddr != null && sAddr.indexOf(':') < 0;
 
-                    Log.d(TAG, "Checking interface: " + iface.getName() + " (up=" + iface.isUp() + ")");
-
-                    Enumeration<InetAddress> addresses = iface.getInetAddresses();
-                    if (addresses == null) continue;
-
-                    for (InetAddress addr : Collections.list(addresses)) {
-                        if (!addr.isLoopbackAddress() && addr instanceof Inet4Address) {
-                            String ip = addr.getHostAddress();
-                            if (ip != null && !ip.isEmpty()) {
-                                Log.d(TAG, "Found valid IP: " + ip + " on interface " + iface.getName());
-                                return ip;
+                        if (useIPv4) {
+                            if (isIPv4)
+                                return sAddr;
+                        } else {
+                            if (!isIPv4) {
+                                int delim = sAddr.indexOf('%'); // drop ip6 zone suffix
+                                return delim<0 ? sAddr.toUpperCase() : sAddr.substring(0, delim).toUpperCase();
                             }
                         }
                     }
-                } catch (SocketException se) {
-                    Log.d(TAG, "SocketException checking interface: " + se.getMessage());
-                    continue;
                 }
             }
-
-            Log.w(TAG, "No valid IPv4 address found in any interface");
-        } catch (SocketException e) {
-            Log.e(TAG, "getIpAddress SocketException", e);
         } catch (Exception e) {
-            Log.e(TAG, "getIpAddress unexpected error", e);
+            Log.e(TAG, "getIPAddress error", e);
         }
         return "Unknown";
     }
@@ -134,7 +109,7 @@ public class DeviceInfo {
      */
     public DeviceDetails getDeviceDetails() {
         String mac = getMacAddress();
-        String ip = getIpAddress();
+        String ip = getIPAddress(true);
         Log.d(TAG, "Device details: MAC=" + mac + ", IP=" + ip);
         return new DeviceDetails(mac, ip);
     }

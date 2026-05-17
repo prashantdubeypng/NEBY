@@ -2,4 +2,6 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="chat_text_primary">#1D1530</color>
+    <color name="chat_text_on_sent">#FFFFFFFF</color>
 </resources>
