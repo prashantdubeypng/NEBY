@@ -13,6 +13,20 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.button.MaterialButton;
 
+/**
+ * This class is used to handle the MainActivity.xml file that , this logic
+ * handle to redirect the user to correct page like if the user has not set there
+ * username in the application , then it check userprefs.hasUsername method that tell is that user have any
+ * set username if yes then redirect the user to the home screen and if No then redirect to the
+ * setUsername page. for the redirection i am using the @buttonNext.setOnClickListener(v -> {
+ *             if (UserPrefs.hasUsername(this)) {
+ *                 startActivity(new Intent(this, HomeScreen.class));
+ *             } else {
+ *                 startActivity(new Intent(this, UsernameSetupActivity.class));
+ *             }
+ *         });
+ *          if the username is not set then the button text is also different then if yes the username is set
+ */
 public class MainActivity extends AppCompatActivity {
 
     @Override
